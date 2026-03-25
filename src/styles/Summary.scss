@@ -1,0 +1,42 @@
+@import './variables';
+@import './global';
+
+.loading-card {
+  @extend .card;
+  
+  p {
+    text-align: center;
+    color: $text-secondary;
+    font-size: 16px;
+    margin: 0;
+  }
+}
+
+.export-section {
+  margin-top: 20px;
+  
+  .export-button, .home-button {
+    width: 100%;
+    padding: 14px 20px;
+    background: $primary-gradient;
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    text-decoration: none;
+    display: block;
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+    }
+    
+    &:active {
+      transform: translateY(0);
+    }
+  }
+}

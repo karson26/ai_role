@@ -1,0 +1,74 @@
+@import './variables';
+@import './global';
+
+.selection-card {
+  @extend .card;
+  
+  h2 {
+    margin: 0 0 20px 0;
+    color: $text-primary;
+    font-size: 20px;
+    font-weight: 600;
+  }
+  
+  .button-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  
+  .selection-button {
+    padding: 16px 20px;
+    background: $bg-light;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    color: $text-secondary;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      background: #e8e8e8;
+      transform: translateY(-2px);
+    }
+    
+    &.active {
+      background: $primary-gradient;
+      color: #fff;
+      border-color: rgba(102, 126, 234, 0.3);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    }
+  }
+}
+
+.start-button {
+  width: 100%;
+  padding: 18px;
+  background: $danger-gradient;
+  color: #fff;
+  border: none;
+  border-radius: 28px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(255, 107, 107, 0.3);
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(255, 107, 107, 0.4);
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+  
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
