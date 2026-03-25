@@ -235,7 +235,7 @@ export default function Conversation() {
               <canvas ref={canvasRef} width={600} height={60} className="canvas" />
               <div className="button-content">
                 <span className="pulse-dot"></span>
-                <span>'正在识别'</span>
+                <span>正在识别</span>
                 <span className="timer">{listeningDuration}s</span>
               </div>
             </>
