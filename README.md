@@ -5,10 +5,12 @@
 AI 销售角色模拟器是一个基于 React 和 Redux 的前端应用，用于模拟销售场景中的客户对话，帮助销售人员练习应对各种客户情况的能力。
 
 ### 主要功能
+
 - 场景选择：支持多种销售场景（价格异议、竞品对比、续约沟通等）
-- 人设选择：不同类型的客户人设（激进型、理性型、犹豫型）
-- 语音识别：支持语音输入，实现"按住说话"功能
+- 人设选择：不同类型的客户人设（多疑型、匆忙型、犹豫型）
+- 语音识别：支持讯飞语音识别 API，实现实时语音输入
 - 实时对话：与 AI 模拟的客户进行实时对话
+- **实时字幕：说话5秒以上会有实时字幕显示**
 - 对话总结：生成详细的对话反馈和改进建议
 - 配置管理：管理场景、人设和语音设置
 - 对话记录导出：支持导出对话历史记录
@@ -20,53 +22,62 @@ AI 销售角色模拟器是一个基于 React 和 Redux 的前端应用，用于
 - **路由管理**：React Router 7.13.1
 - **样式处理**：Sass 1.98.0
 - **构建工具**：Vite 8.0.0
-- **语音识别**：Web Speech API
+- **语音识别**：讯飞语音识别 API (WebSocket)
 - **语音合成**：SpeechSynthesis API
+- **加密**：CryptoJS (HMAC-SHA256 签名)
 
 ## 项目结构
 
 ```
 ├── src/
-│   ├── hooks/              # 自定义钩子
-│   │   ├── useAudioVisualizer.js  # 音频可视化
-│   │   ├── useSpeechRecognition.js # 语音识别
-│   │   └── useTimer.js      # 计时器
-│   ├── pages/              # 页面组件
-│   │   ├── admin/          # 管理页面子组件
-│   │   │   ├── PersonasManagement.jsx  # 人设管理
-│   │   │   ├── ScenesManagement.jsx    # 场景管理
-│   │   │   └── SpeechSettings.jsx      # 语音设置
-│   │   ├── Admin.jsx       # 管理页面
-│   │   ├── Conversation.jsx # 对话页面
-│   │   ├── Start.jsx       # 首页
-│   │   └── Summary.jsx     # 总结页面
-│   ├── store/              # Redux 状态管理
-│   │   ├── appSlice.js     # 应用状态
-│   │   └── store.js        # 存储配置
-│   ├── styles/             # 样式文件
-│   │   ├── Admin.scss      # 管理页面样式
-│   │   ├── Conversation.scss # 对话页面样式
-│   │   ├── Start.scss      # 首页样式
-│   │   ├── Summary.scss    # 总结页面样式
-│   │   ├── _global.scss    # 全局样式
-│   │   └── _variables.scss # 样式变量
-│   ├── utils/              # 工具函数
-│   │   ├── constants.js    # 常量定义
-│   │   ├── conversationHistory.js # 对话历史
-│   │   ├── index.js        # 工具导出
-│   │   ├── responseID.js   # 响应 ID 管理
-│   │   ├── restapi.js      # API 调用
-│   │   └── speech.js       # 语音合成
-│   ├── App.jsx             # 应用根组件
-│   └── main.jsx            # 应用入口
-├── public/                 # 静态资源
-├── package.json            # 项目配置
-└── vite.config.js          # Vite 配置
+│   ├── hooks/                    # 自定义钩子
+│   │   ├── __tests__/            # 测试文件
+│   │   │   ├── useAudioVisualizer.test.js
+│   │   │   ├── useSpeechRecognition.test.js
+│   │   │   └── useTimer.test.js
+│   │   ├── useAudioVisualizer.js    # 音频可视化
+│   │   ├── useSpeechRecognition.js   # Web Speech API 识别
+│   │   ├── useTimer.js              # 计时器
+│   │   └── useXunfei.js             # 讯飞语音识别
+│   ├── pages/                      # 页面组件
+│   │   ├── admin/                   # 管理页面子组件
+│   │   │   ├── PersonasManagement.jsx
+│   │   │   ├── ScenesManagement.jsx
+│   │   │   └── SpeechSettings.jsx
+│   │   ├── Admin.jsx                # 管理页面
+│   │   ├── Conversation.jsx         # 对话页面
+│   │   ├── Start.jsx                # 首页
+│   │   └── Summary.jsx              # 总结页面
+│   ├── store/                      # Redux 状态管理
+│   │   ├── appSlice.js              # 应用状态切片
+│   │   └── store.js                 # 存储配置
+│   ├── styles/                     # 样式文件
+│   │   ├── Admin.scss
+│   │   ├── Conversation.scss
+│   │   ├── Start.scss
+│   │   ├── Summary.scss
+│   │   ├── _global.scss
+│   │   └── _variables.scss
+│   ├── utils/                      # 工具函数
+│   │   ├── constants.js             # 常量配置（含讯飞配置）
+│   │   ├── conversationHistory.js   # 对话历史管理
+│   │   ├── conversationTimer.js     # 对话计时器
+│   │   ├── exportUtils.js           # 导出工具
+│   │   ├── restapi.js               # API 调用
+│   │   └── speech.js                # 语音合成
+│   ├── App.jsx                     # 应用根组件
+│   └── main.jsx                    # 应用入口
+├── public/                         # 静态资源
+├── package.json                    # 项目配置
+├── vite.config.js                  # Vite 配置
+├── babel.config.js                  # Babel 配置
+└── eslint.config.js                 # ESLint 配置
 ```
 
 ## 快速开始
 
 ### 环境要求
+
 - Node.js 16.0 或更高版本
 - npm 7.0 或更高版本
 
@@ -88,104 +99,207 @@ AI 销售角色模拟器是一个基于 React 和 Redux 的前端应用，用于
    npm run dev
    ```
 
-4. **构建生产版本**
+4. **运行测试**
+   ```bash
+   npm test
+   ```
+
+5. **构建生产版本**
    ```bash
    npm run build
    ```
 
+## 配置说明
+
+### 讯飞语音识别配置
+
+讯飞语音识别需要有效的 API 凭证。在 `src/utils/constants.js` 中配置：
+
+```javascript
+export const XUNFEI_CONFIG = {
+  APP_ID: 'your_app_id',
+  API_KEY: 'your_api_key',
+  API_SECRET: 'your_api_secret',
+  WS_URL: 'wss://iat-api.xfyun.cn/v2/iat',
+  HOST: 'iat-api.xfyun.cn',
+};
+```
+
+**获取方式**：
+
+1. 前往 [讯飞开放平台](https://www.xfyun.cn/)
+2. 注册/登录账号
+3. 创建应用并开通「语音识别」服务
+4. 获取 APPID、API Key 和 API Secret
+
 ## 使用指南
 
 ### 1. 首页 (Start)
+
 - 选择销售场景（价格异议、竞品对比、续约沟通）
-- 选择客户人设（激进型、理性型、犹豫型）
-- 点击"开始角色扮演"进入对话页面
+- 选择客户人设（多疑型、匆忙型、犹豫型）
+- 点击「开始角色扮演」进入对话页面
 
 ### 2. 对话页面 (Conversation)
+
 - **语音输入**：点击麦克风按钮开始说话，再次点击停止
 - **文字输入**：在输入框中输入文字，按 Enter 发送
 - **语音播放**：AI 回复后会自动播放语音，可点击暂停按钮停止
 - **音频可视化**：说话时会显示声音波形图
+- **对话计时**：显示当前对话时长
 
 ### 3. 总结页面 (Summary)
+
 - 查看 AI 生成的对话反馈和评分
 - 查看优点、不足和改进建议
-- 点击"导出对话记录"下载对话历史
+- 导出对话记录
+- 查看对话总时长
 
 ### 4. 管理页面 (Admin)
+
 - **场景管理**：添加、编辑、删除销售场景
 - **人设管理**：添加、编辑、删除客户人设
 - **朗读设置**：调整语速、语调和声音风格
 
 ## 核心功能详解
 
-### 语音识别
-使用 Web Speech API 实现实时语音识别，支持中文输入。通过自定义钩子 `useSpeechRecognition` 封装识别逻辑，实现开始/停止识别和结果处理。
+### 讯飞语音识别 (useXunfei)
 
-### 语音合成
-使用 SpeechSynthesis API 实现文本转语音功能，支持语速、语调和声音风格的调整。通过 `speech.js` 工具函数提供统一的语音播放接口。
+使用讯飞 WebSocket API 实现实时语音识别，主要特性：
 
-### 音频可视化
-使用 AudioContext API 和 Canvas 实现声音波形图展示，通过自定义钩子 `useAudioVisualizer` 封装可视化逻辑。
+- **实时转写**：边说边转，延迟低
+- **音频格式**：PCM 16kHz 单声道
+- **VAD 支持**：端点检测，自动结束
+- **断线重连**：WebSocket 自动重连机制
 
-### 对话历史管理
-通过 `conversationHistory.js` 管理全局对话历史，支持添加记录和导出功能。
+**主要接口**：
 
-### AI 对话
-通过 `restapi.js` 调用外部大模型 API，实现与 AI 客户的实时对话。支持流式响应处理，提供更好的用户体验。
+```javascript
+const {
+  isListening,        // 是否正在识别
+  isConnecting,        // 是否正在连接
+  recognizedText,      // 最终识别结果
+  tempText,            // 临时识别结果（实时更新）
+  error,               // 错误信息
+  startListening,      // 开始识别
+  stopListening,       // 停止识别
+  cancelListening,     // 取消识别
+  resetText,           // 重置识别结果
+  cleanup,             // 清理资源
+} = useXunfei({ stopAudioVisualizer, stopListeningTimer });
+```
 
-## 配置管理
+### 音频可视化 (useAudioVisualizer)
 
-### 场景配置
-在 `constants.js` 中定义销售场景，每个场景包含：
-- `id`：场景唯一标识
-- `name`：场景名称
-- `goal`：场景目标
-- `opening`：客户开场白
+使用 AudioContext API 和 Canvas 实现声音波形图展示：
 
-### 人设配置
-在 `constants.js` 中定义客户人设，每个人设包含：
-- `id`：人设唯一标识
-- `name`：人设名称
-- `tone`：人设特点
+```javascript
+const { initAudioVisualizer, drawWaveform, stopAudioVisualizer } = useAudioVisualizer();
+```
 
-### 语音设置
-在 `speech.js` 中管理语音设置：
-- `speechRate`：语速（0.5-2.0）
-- `speechPitch`：语调（0-2）
-- `speechVoice`：声音风格
+### 计时器 (useTimer)
 
-## 常见问题
+用于记录对话时长：
 
-### Q: 语音识别不工作
-A: 请确保浏览器支持 Web Speech API，并已授予麦克风权限。
+```javascript
+const { duration, startTimer, stopTimer, resetTimer } = useTimer();
+```
 
-### Q: 语音合成没有声音
-A: 请检查浏览器是否支持 SpeechSynthesis API，以及系统音量是否开启。
+### 语音合成 (speech.js)
 
-### Q: 对话记录导出失败
-A: 请确保浏览器支持 Blob API 和 URL.createObjectURL。
+使用 SpeechSynthesis API 实现文本转语音：
 
-### Q: 场景和人设管理不生效
-A: 场景和人设数据存储在内存中，刷新页面后会重置为默认值。
+```javascript
+import { speak, stopSpeaking } from './utils/speech';
+
+// 播放语音
+speak(text, {
+// 语速
+speechRate: 1.0,
+// 语调
+speechPitch: 1.0,
+// 声音
+speechVoice: null,
+onStart: () => {},
+onEnd: () => {},
+onError: (err) => {}
+});
+```
+
+## API 集成
+
+### 对话 API (restapi.js)
+
+调用外部大模型 API 生成对话内容：
+
+```javascript
+import { sendMessage } from './utils/restapi';
+
+sendMessage(messages, {
+  onChunk: (chunk) => {},      // 流式响应回调
+  onComplete: () => {},        // 完成回调
+  onError: (error) => {}       // 错误回调
+});
+```
 
 ## 开发指南
 
 ### 代码规范
-- 使用 ESLint 进行代码检查
+
+- 使用 ESLint 进行代码检查：`npm run lint`
 - 遵循 React Hooks 最佳实践
 - 组件拆分合理，职责单一
 - 样式使用 Sass 模块化管理
 
+### 测试
+
+项目使用 Jest 进行单元测试：
+
+```bash
+# 运行所有测试
+npm test
+
+# 运行测试并显示覆盖率
+npm test -- --coverage
+```
+
+测试文件位于 `src/hooks/__tests__/` 目录下。
+
 ### 新增功能流程
+
 1. 确定功能需求
-2. 设计组件结构
+2. 设计组件/钩子结构
 3. 实现核心逻辑
-4. 添加样式和交互
-5. 测试和优化
+4. 编写单元测试
+5. 添加样式和交互
+6. 测试和优化
+
+## 常见问题
+
+### Q: 语音识别返回 "HTTP Authentication failed"
+
+A: 讯飞 API 凭证无效或已过期。请检查 `src/utils/constants.js` 中的 `XUNFEI_CONFIG` 配置，确保使用有效的 APPID、API Key 和 API Secret。
+
+### Q: 语音识别提示 "Unable to decode audio data"
+
+A: 音频格式不匹配。请确保使用 ScriptProcessorNode 直接处理原始 PCM 数据，而非通过 MediaRecorder 编码的音频。
+
+### Q: 语音合成没有声音
+
+A: 请检查浏览器是否支持 SpeechSynthesis API，以及系统音量是否开启。
+
+### Q: 对话记录导出失败
+
+A: 请确保浏览器支持 Blob API 和 URL.createObjectURL。
+
+### Q: 场景和人设管理不生效
+
+A: 场景和人设数据存储在内存中，刷新页面后会重置为默认值。
 
 ## 部署说明
 
 ### 生产构建
+
 ```bash
 npm run build
 ```
@@ -193,6 +307,7 @@ npm run build
 构建产物会生成在 `dist` 目录，可部署到任何静态网站托管服务。
 
 ### 预览构建
+
 ```bash
 npm run preview
 ```
