@@ -140,6 +140,9 @@ export const XUNFEI_CONFIG = {
 - 选择客户人设（多疑型、匆忙型、犹豫型）
 - 点击「开始角色扮演」进入对话页面
 
+- <img width="395" alt="image" src="https://github.com/user-attachments/assets/3028abff-1153-4f5d-88d1-831264561489" />
+
+
 ### 2. 对话页面 (Conversation)
 
 - **语音输入**：点击麦克风按钮开始说话，再次点击停止
@@ -148,6 +151,9 @@ export const XUNFEI_CONFIG = {
 - **音频可视化**：说话时会显示声音波形图
 - **对话计时**：显示当前对话时长
 
+- <img width="398" alt="image" src="https://github.com/user-attachments/assets/515ba4ee-d5fa-47d7-9cf0-7449384b9dca" />
+
+
 ### 3. 总结页面 (Summary)
 
 - 查看 AI 生成的对话反馈和评分
@@ -155,11 +161,20 @@ export const XUNFEI_CONFIG = {
 - 导出对话记录
 - 查看对话总时长
 
+<img width="395" height="953" alt="image" src="https://github.com/user-attachments/assets/8d108216-a5d5-4dd9-bb7b-5063460dd583" />
+<img width="395" height="722" alt="image" src="https://github.com/user-attachments/assets/4f8dbb17-46d3-4bae-b2c4-c1551c8c98bc" />
+
+
+
 ### 4. 管理页面 (Admin)
 
 - **场景管理**：添加、编辑、删除销售场景
 - **人设管理**：添加、编辑、删除客户人设
 - **朗读设置**：调整语速、语调和声音风格
+
+<img width="395" height="1038" alt="image" src="https://github.com/user-attachments/assets/e5286de6-5fd4-4e6d-a141-f1dd1714634e" />
+<img width="395" height="397" alt="image" src="https://github.com/user-attachments/assets/1004e89c-1b16-4cfd-9e76-c866c258a7de" />
+
 
 ## 核心功能详解
 
